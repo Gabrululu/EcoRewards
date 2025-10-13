@@ -9,8 +9,10 @@ import {
   ChevronRight,
   CheckCircle,
   AlertCircle,
-  Loader2
+  Loader2,
+  TestTube
 } from 'lucide-react';
+import TestPage from './TestPage';
 import {
   connectWallet,
   getBalance,
@@ -230,7 +232,8 @@ function App() {
             { id: 'recycle', label: 'Reciclar', icon: Recycle },
             { id: 'rewards', label: 'Recompensas', icon: Gift },
             { id: 'bodegas', label: 'Bodegas', icon: MapPin },
-            { id: 'stats', label: 'Estadísticas', icon: BarChart3 }
+            { id: 'stats', label: 'Estadísticas', icon: BarChart3 },
+            { id: 'test', label: 'Test', icon: TestTube }
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -260,6 +263,7 @@ function App() {
             {activeView === 'rewards' && 'Recompensas'}
             {activeView === 'bodegas' && 'Bodegas'}
             {activeView === 'stats' && 'Estadísticas'}
+            {activeView === 'test' && 'Test Page'}
           </h2>
           <p className="text-gray-600">
             {activeView === 'home' && 'Sistema de incentivos de reciclaje para Lima'}
@@ -267,6 +271,7 @@ function App() {
             {activeView === 'rewards' && 'Canjea tus tokens por recompensas'}
             {activeView === 'bodegas' && 'Bodegas registradas en el sistema'}
             {activeView === 'stats' && 'Estadísticas del sistema'}
+            {activeView === 'test' && 'Interfaz transparente para probar el contrato'}
           </p>
         </div>
         
@@ -608,6 +613,7 @@ function App() {
       case 'rewards': return <RewardsView />;
       case 'bodegas': return <BodegasView />;
       case 'stats': return <StatsView />;
+      case 'test': return <TestPage />;
       default: return <HomeView />;
     }
   };
