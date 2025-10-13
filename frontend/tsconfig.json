@@ -16,7 +16,7 @@
     "noEmit": true,
     "jsx": "react-jsx"
   },
-  "include": ["src", "src/components/sendTransaction.tsx", "src/components/switchNetwork.tsx", "src/components/writeContract.tsx", "src/components/getBalance.tsx"],
+  "include": ["src"],
   "exclude": ["src/**/*.test.*", "src/**/*.spec.*", "src/test/**/*"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
