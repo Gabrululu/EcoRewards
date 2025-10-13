@@ -2,8 +2,16 @@
 
 > Sistema de incentivos de reciclaje para Lima, Perú, desarrollado con Polkadot Hub TestNet
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/tu-usuario/EcoRewards)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Gabrululu/EcoRewards)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+## 🚀 Live Prototype
+**URL:** [https://ecorewards.vercel.app](https://ecorewards.vercel.app)
+
+## 🧪 Test Page (Para Jueces)
+**URL:** [https://ecorewards.vercel.app/#/test](https://ecorewards.vercel.app/#/test)
+
+La página `/test` permite a los jueces interactuar directamente con el contrato inteligente de forma transparente.
 
 ## 🎯 Descripción
 

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Wallet, CheckCircle, AlertCircle, ExternalLink } from 'lucide-react';
 import { connectWallet, getBalance, getStats, validateRecycling, getAllBodegas } from './utils/polkadot';
-import { MATERIAL_TYPES, TOKEN_RATES } from '../../contracts/frontend-exports/EcoRewardsContract.js';
+import { MATERIAL_TYPES, TOKEN_RATES } from './utils/EcoRewardsContract.js';
 
 function TestPage() {
   const [walletConnected, setWalletConnected] = useState(false);
