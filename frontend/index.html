@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <script type="module">
+      // IMP START - Bundler Issues
+      import { Buffer } from "buffer";
+      import process from "process";
+      window.Buffer = Buffer;
+      window.process = process; 
+      // IMP END - Bundler Issues
+    </script>  
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no" />
+    <title>EcoRewards - Sistema de Incentivos de Reciclaje</title>
+    
+    <!-- Meta Tags SEO -->
+    <meta name="description" content="Sistema de incentivos de reciclaje para Lima, Perú. Recicla materiales y gana tokens ECO canjeables por recompensas reales." />
+    <meta name="keywords" content="reciclaje, blockchain, tokens, Lima, Perú, sostenibilidad, EcoRewards" />
+    <meta name="author" content="EcoRewards Team" />
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="EcoRewards - Sistema de Incentivos de Reciclaje" />
+    <meta property="og:description" content="Recicla materiales y gana tokens ECO canjeables por recompensas reales en Lima, Perú." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ecorewards.vercel.app" />
+    <meta property="og:image" content="https://ecorewards.vercel.app/og-image.png" />
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EcoRewards - Sistema de Incentivos de Reciclaje" />
+    <meta name="twitter:description" content="Recicla materiales y gana tokens ECO canjeables por recompensas reales en Lima, Perú." />
+    <meta name="twitter:image" content="https://ecorewards.vercel.app/og-image.png" />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#22c55e" />
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://testnet-passet-hub-eth-rpc.polkadot.io" />
+    <link rel="preconnect" href="https://blockscout-passet-hub.parity-testnet.parity.io" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
