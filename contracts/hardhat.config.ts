@@ -1,43 +1,44 @@
-import { HardhatUserConfig, vars } from "hardhat/config";
-import "@nomicfoundation/hardhat-toolbox";
-import "@parity/hardhat-polkadot";
-import dotenv from "dotenv";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import hardhatToolboxViem from "@nomicfoundation/hardhat-toolbox-viem";
+import { configVariable, defineConfig } from "hardhat/config";
 
-dotenv.config();
+const envFile = fileURLToPath(new URL(".env", import.meta.url));
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 
-const privateKey = process.env.PRIVATE_KEY;
-if (!privateKey) {
-  console.warn(
-    "⚠️  WARNING: PRIVATE_KEY environment variable not found. Please set it in your .env file for network deployments."
-  );
-}
+// Admite la clave con o sin 0x. Sin .env, Hardhat la busca en su keystore cifrado.
+const key = process.env.PRIVATE_KEY;
+if (key && !key.startsWith("0x")) process.env.PRIVATE_KEY = `0x${key}`;
+if (key === "") delete process.env.PRIVATE_KEY;
 
-const config: HardhatUserConfig = {
-  solidity: "0.8.28",
-  resolc: {
-    compilerSource: "npm",
-    settings: {},
+export default defineConfig({
+  plugins: [hardhatToolboxViem],
+  // Polkadot Hub ejecuta bytecode EVM con REVM: basta solc, sin resolc ni plugin de PolkaVM.
+  solidity: {
+    version: "0.8.28",
+    settings: { evmVersion: "cancun", optimizer: { enabled: true, runs: 200 } },
   },
   networks: {
-    hardhat: {
-      // polkavm: true,
-      // forking: {
-      //   url: "https://testnet-passet-hub-eth-rpc.polkadot.io"
-      // },
-      // adapterConfig: {
-      //   adapterBinaryPath: "./bin/eth-rpc",
-      //   dev: true,
-      // },
-    },
-    localhost: {
-      url: "http://127.0.0.1:8545/",
-    },
-    passetHubTestnet: {
-      polkavm: true,
-      url: "https://testnet-passet-hub-eth-rpc.polkadot.io",
-      accounts: privateKey ? [privateKey] : [],
+    localhost: { type: "http", chainType: "l1", url: "http://127.0.0.1:8545" },
+    polkadotTestnet: {
+      type: "http",
+      chainType: "generic",
+      chainId: 420420417,
+      url: "https://eth-rpc-testnet.polkadot.io",
+      accounts: [configVariable("PRIVATE_KEY")],
     },
   },
-};
-
-export default config;
+  chainDescriptors: {
+    420420417: {
+      name: "Polkadot Hub TestNet",
+      blockExplorers: {
+        blockscout: {
+          name: "Blockscout",
+          url: "https://blockscout-testnet.polkadot.io",
+          apiUrl: "https://blockscout-testnet.polkadot.io/api",
+        },
+      },
+    },
+  },
+  verify: { etherscan: { enabled: false }, blockscout: { enabled: true } },
+});

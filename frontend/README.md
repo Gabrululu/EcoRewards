@@ -1,158 +1,29 @@
-# EcoRewards Frontend
+# Web
 
-Interfaz de usuario para el sistema de incentivos de reciclaje EcoRewards desplegado en Polkadot Hub TestNet.
+React 19, Vite 8, Tailwind 4 y wagmi 3. Los objetos 3D de la portada usan three.js. Para instalar y ejecutar, ver el [README principal](../README.md#pruébalo).
 
-## 🚀 Configuración Rápida
+| Página | Español | Inglés |
+|---|---|---|
+| Inicio | `/` | `/en/` |
+| Canjear | `/canjear` | `/en/redeem` |
+| Mi reciclaje | `/mi-reciclaje` | `/en/my-recycling` |
+| Bodegas | `/bodegas` | `/en/bodegas` |
 
-### 1. Instalar Dependencias
+- `src/contract/` lo genera `contracts/scripts/setup.ts` al desplegar. No lo edites a mano.
+- `src/lib/materials.ts` define tarifas, colores y códigos. Las tarifas deben coincidir con `ratePerKg` del contrato.
+- `src/lib/contract.ts` reúne las lecturas y `useAction`, que simula, firma y espera la confirmación.
 
-```bash
-cd frontend
-npm install
-```
+## Idiomas
 
-### 2. Ejecutar en Desarrollo
+Español en `/` e inglés en `/en/`. Los textos se escriben con `t(es, en)` (`src/lib/i18n.ts`) y cada idioma tiene su HTML (`index.html` y `en/index.html`) con su título e imagen. Los nombres de los premios vienen del contrato en español; su traducción está en `src/pages/Rewards.tsx`.
 
-```bash
-npm run dev
-```
+## Logo e imagen para compartir
 
-La aplicación estará disponible en: http://localhost:5173
+`public/logo.png` (512 px), `public/apple-touch-icon.png` (180 px), `public/og.png` y `public/og-en.png` (1200x630) salen de `brand/logo.html` y `brand/og.html`. Para regenerarlos, abre con `pnpm dev` `/brand/logo.html`, `/brand/og.html` u `/brand/og.html?en` y captura la página a ese tamaño.
 
-## 🔗 Información del Contrato
+## Publicar en Vercel
 
-- **Dirección**: `0xC493Bc023aA52D6446aC4D92FB8704F31A4d754E`
-- **Red**: Polkadot Hub TestNet (Paseo)
-- **Explorer**: https://blockscout-passet-hub.parity-testnet.parity.io/address/0xC493Bc023aA52D6446aC4D92FB8704F31A4d754E
-
-## 🎯 Funcionalidades
-
-### Para Usuarios
-- ✅ Conectar wallet MetaMask
-- ✅ Ver balance de tokens ECO
-- ✅ Consultar estadísticas del sistema
-- ✅ Ver recompensas disponibles
-- ✅ Canjear recompensas con tokens
-- ✅ Ver historial de reciclaje
-
-### Para Bodegas
-- ✅ Registro de bodegas con stake mínimo (0.1 DOT)
-- ✅ Validación de reciclaje
-- ✅ Otorgamiento automático de tokens
-- ✅ Consulta de estadísticas de bodega
-
-## 🛠️ Tecnologías
-
-- **React 18** - Framework de UI
-- **Vite** - Build tool
-- **Tailwind CSS** - Estilos
-- **Ethers.js** - Interacción con blockchain
-- **Lucide React** - Iconos
-- **MetaMask** - Wallet integration
-
-## 📱 Vistas Disponibles
-
-### 1. Inicio
-- Estadísticas del sistema en tiempo real
-- Acciones rápidas
-- Actividad reciente
-
-### 2. Reciclar
-- Formulario de validación de reciclaje
-- Tipos de materiales disponibles
-- Cálculo automático de tokens
-
-### 3. Recompensas
-- Lista de recompensas disponibles
-- Canje con tokens ECO
-- Stock disponible
-
-### 4. Bodegas
-- Lista de bodegas registradas
-- Estado de cada bodega
-- Estadísticas por bodega
-
-### 5. Estadísticas
-- Estadísticas completas del sistema
-- Información del contrato
-- Datos en tiempo real
-
-## 🔧 Configuración de Red
-
-La aplicación automáticamente configura Polkadot Hub TestNet en MetaMask:
-
-- **Chain ID**: 420420422
-- **RPC URL**: https://testnet-passet-hub-eth-rpc.polkadot.io
-- **Explorer**: https://blockscout-passet-hub.parity-testnet.parity.io
-- **Moneda**: PAS (DOT)
-
-## 💰 Tipos de Material y Tokens
-
-| Material | Tokens/kg | Descripción |
-|----------|-----------|-------------|
-| Plástico PET | 10 | Botellas y envases plásticos |
-| Papel y Cartón | 5 | Periódicos, revistas, cajas |
-| Vidrio | 8 | Botellas y frascos de vidrio |
-| Aluminio | 15 | Latas y envases de aluminio |
-
-## 🎁 Recompensas Disponibles
-
-1. **Descuento 10%** - 100 ECO tokens
-2. **Bolsa Reutilizable** - 200 ECO tokens
-3. **Cupón $5** - 500 ECO tokens
-4. **Kit Ecológico** - 1000 ECO tokens
-
-## 🚨 Requisitos
-
-- MetaMask instalado en el navegador
-- Cuenta con tokens PAS para transacciones
-- Conexión a internet
-
-## 🔄 Flujo de Uso
-
-1. **Conectar Wallet**: Click en "Conectar Wallet"
-2. **Agregar Red**: La app automáticamente agrega Polkadot Hub TestNet
-3. **Ver Balance**: Se muestra el balance de tokens ECO
-4. **Navegar**: Usar el menú lateral para acceder a diferentes secciones
-5. **Interactuar**: Realizar acciones según el tipo de usuario
-
-## 🐛 Solución de Problemas
-
-### Error de Conexión
-- Verificar que MetaMask esté instalado
-- Asegurar que la red Polkadot Hub TestNet esté agregada
-- Tener tokens PAS para gas
-
-### Error de Transacción
-- Verificar balance suficiente
-- Revisar que la bodega esté registrada (para validaciones)
-- Comprobar conexión a internet
-
-### Datos No Actualizados
-- Refrescar la página
-- Reconectar wallet
-- Verificar conexión al contrato
-
-## 📊 Estado Actual del Sistema
-
-- **Total Supply**: 999,750 tokens ECO
-- **Bodegas Registradas**: 1
-- **Registros de Reciclaje**: 1
-- **Recompensas Disponibles**: 4
-- **Sistema**: Operativo
-
-## 🌐 Recursos Adicionales
-
-- **Faucet**: https://faucet.polkadot.io/?parachain=1111
-- **Explorer**: https://blockscout-passet-hub.parity-testnet.parity.io
-- **Documentación**: Ver `contracts/frontend-exports/README.md`
-
-## 🚀 Deploy
-
-Para hacer deploy en producción:
-
-```bash
-npm run build
-```
-
-Los archivos se generarán en la carpeta `dist/` y pueden subirse a cualquier hosting estático como Vercel, Netlify, o GitHub Pages.
+- El directorio raíz del proyecto debe ser `frontend`, con acceso a archivos fuera de esa carpeta: el lockfile está en la raíz del repositorio.
+- `vercel.json` ya define la compilación y las rutas de los dos idiomas.
+- `VITE_RPC_URL` es opcional y permite usar otro RPC. Es pública: no pongas ahí una clave privada.
+- El dominio `https://ecorewards.vercel.app` está escrito en `index.html`, `en/index.html`, `public/robots.txt` y `public/sitemap.xml`. Si publicas en otro, cámbialo ahí o la imagen para compartir no aparecerá.

@@ -1,3 +1,5 @@
+> **Documento histórico.** Es la entrega del prototipo de 2025 y se conserva sin cambios. Sus enlaces, su red, su contrato, la página `/test` y sus datos de demostración ya no sirven. Para el proyecto actual, ver el [README](README.md).
+
 # 🚀 EcoRewards - Prototype Submission
 
 ## 📋 Información del Prototipo

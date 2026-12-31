@@ -1,18 +1,10 @@
-import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
-  plugins: [react()],
-  build: {
-    outDir: "dist",
-    assetsDir: "assets",
-    rollupOptions: {
-      output: {
-        manualChunks: undefined,
-      },
-    },
-  },
-  define: {
-    global: "globalThis",
-  },
-});
+  plugins: [react(), tailwindcss()],
+  server: { port: 5174 },
+  // Una entrada por idioma: así cada una comparte su propio título e imagen
+  build: { rolldownOptions: { input: { es: 'index.html', en: 'en/index.html' } } },
+})

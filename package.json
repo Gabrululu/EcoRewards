@@ -1,0 +1,15 @@
+{
+  "name": "ecorewards",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "pnpm --filter ecorewards-frontend dev",
+    "build": "pnpm --filter ecorewards-frontend build",
+    "test": "pnpm -r --parallel test",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "chain": "pnpm --filter ecorewards-contracts chain",
+    "deploy:local": "pnpm --filter ecorewards-contracts deploy:local",
+    "deploy:testnet": "pnpm --filter ecorewards-contracts deploy:testnet"
+  }
+}

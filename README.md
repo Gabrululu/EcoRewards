@@ -1,210 +1,89 @@
-# 🌱 EcoRewards
+**Español** | [English](README.en.md)
 
-> Sistema de incentivos de reciclaje para Lima, Perú, desarrollado con Polkadot Hub TestNet
+![EcoRewards: recicla en una bodega de tu ciudad y gana ECO](frontend/public/og.png)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Gabrululu/EcoRewards)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+# EcoRewards
 
-## 🚀 Live Prototype
-**URL:** [https://ecorewards.vercel.app](https://ecorewards.vercel.app)
+EcoRewards premia a quien recicla. Llevas botellas, latas, cartón o vidrio a una bodega de tu ciudad, la bodega lo pesa y recibes tokens ECO en tu wallet. Luego los cambias por premios.
 
-## 🧪 Test Page (Para Jueces)
-**URL:** [https://ecorewards.vercel.app/#/test](https://ecorewards.vercel.app/#/test)
+Cada entrega queda registrada en un contrato en Polkadot Hub, así que cualquiera puede revisar cuánto se recicló, quién lo validó y cuántos ECO se emitieron.
 
-La página `/test` permite a los jueces interactuar directamente con el contrato inteligente de forma transparente.
+> **Estado:** prototipo en una red de pruebas. ECO no tiene valor en dinero, los premios son de ejemplo y el contrato no tiene auditoría. Nació en 2025 en Latin Hack, de NerdConf, y se rehízo por completo en diciembre de 2026.
 
-## 🎯 Descripción
+## Cómo funciona
 
-EcoRewards es un sistema blockchain que incentiva el reciclaje en Lima, Perú, mediante tokens digitales. Los usuarios reciben tokens ECO por reciclar materiales, que pueden canjear por recompensas reales.
+1. **La bodega se registra** y deja un depósito de 0.1 PAS, la moneda de la red de pruebas.
+2. **La persona lleva su reciclaje** y comparte la dirección de su wallet.
+3. **La bodega pesa y valida.** El contrato calcula los ECO y los envía al instante.
+4. **La persona canjea** sus ECO por un premio. Esos ECO se queman.
 
-## ✨ Características
+| Material | ECO por kg | Contenedor |
+|---|---|---|
+| Aluminio | 15 | Amarillo |
+| Plástico PET | 10 | Blanco |
+| Vidrio | 8 | Plomo |
+| Papel y cartón | 5 | Azul |
 
-- 🏪 **Registro de Bodegas**: Sistema de stake para bodegas de reciclaje
-- ♻️ **Validación Automática**: Tokens automáticos por material reciclado
-- 🎁 **Sistema de Recompensas**: Canje de tokens por beneficios reales
-- 📊 **Transparencia Total**: Todas las transacciones públicas en blockchain
-- 🌐 **Interfaz Web**: Aplicación React moderna y responsive
-- ⚡ **Transacciones Rápidas**: Optimizado para Polkadot Hub TestNet
+Los colores siguen la norma técnica peruana NTP 900.058. En la calle pueden variar según la ciudad.
 
-## 🛠️ Stack Tecnológico
+Catálogo de ejemplo: 10 % de descuento en bodega (100 ECO), bolsa reutilizable (200), cupón de compra (500) y kit ecológico (1000).
 
-### Smart Contracts
-- **Solidity** ^0.8.28
-- **Hardhat** para desarrollo y testing
-- **Polkadot Hub TestNet** para deployment
-- **Ethers.js** para interacción
+## Pruébalo
 
-### Frontend
-- **React** 18 con Vite
-- **Tailwind CSS** para estilos
-- **Ethers.js** para blockchain
-- **MetaMask** para wallet
-- **Lucide React** para iconos
+Todavía no hay una versión pública de la web, pero puedes ejecutarla en tu computadora conectada a la red de pruebas. Necesitas [Node](https://nodejs.org/) 22.13 o superior y [pnpm](https://pnpm.io/installation) 10.
 
-## 🚀 Demo en Vivo
-
-**Frontend**: [https://ecorewards.vercel.app](https://ecorewards.vercel.app)
-
-**Contrato**: `0xC493Bc023aA52D6446aC4D92FB8704F31A4d754E`  
-**Explorer**: [Ver en Polkadot Hub TestNet](https://blockscout-passet-hub.parity-testnet.parity.io/address/0xC493Bc023aA52D6446aC4D92FB8704F31A4d754E)
-
-## 📦 Instalación Local
-
-### Prerrequisitos
-- Node.js 18+
-- MetaMask instalado
-- Tokens PAS del [faucet](https://faucet.polkadot.io/?parachain=1111)
-
-### 1. Clonar Repositorio
 ```bash
-git clone https://github.com/tu-usuario/EcoRewards.git
+git clone https://github.com/Gabrululu/EcoRewards.git
 cd EcoRewards
+pnpm install
+pnpm dev
 ```
 
-### 2. Instalar Dependencias
+Abre <http://localhost:5174> en español o <http://localhost:5174/en/> en inglés. Puedes ver tarifas, premios y totales sin wallet. Para registrar una bodega, validar o canjear necesitas una wallet compatible con Ethereum, como MetaMask, y PAS gratis del [faucet](https://faucet.polkadot.io/).
 
-**Smart Contracts:**
-```bash
-cd contracts
-npm install
-npx hardhat compile
-npx hardhat test
-```
+La [guía de demo](DEMO_GUIDE.md) recorre todo el flujo paso a paso.
 
-**Frontend:**
-```bash
-cd frontend
-npm install
-npm run dev
-```
+## Contrato y red
 
-### 3. Configurar Variables de Entorno
-```bash
-# contracts/.env
-PRIVATE_KEY=tu_clave_privada_sin_0x
-```
+| | |
+|---|---|
+| Contrato | [`0x417829014b5Cdb8d9A77fafebd59c572F4A2Bbc6`](https://blockscout-testnet.polkadot.io/address/0x417829014b5Cdb8d9A77fafebd59c572F4A2Bbc6) |
+| Red | Polkadot Hub TestNet |
+| Chain ID | `420420417` |
+| RPC | `https://eth-rpc-testnet.polkadot.io` |
+| Moneda | PAS, 18 decimales |
+| Exploradores | [Blockscout](https://blockscout-testnet.polkadot.io) o, si no responde, [Routescan](https://polkadot.testnet.routescan.io) |
 
-## 🎮 Uso del Sistema
+La versión de 2025 usaba Passet Hub (`420420422`), una red que ya no existe. Su contrato no se migró.
 
-### Para Usuarios
-1. Conectar MetaMask
-2. Ver balance de tokens ECO
-3. Consultar recompensas disponibles
-4. Canjear tokens por recompensas
+## Qué garantiza y qué no
 
-### Para Bodegas
-1. Registrar bodega con stake mínimo (0.1 DOT)
-2. Validar reciclaje de usuarios
-3. Otorgar tokens automáticamente
-4. Consultar estadísticas
+**El contrato garantiza que:**
 
-## 📊 Sistema de Tokens
+- No hay ECO creados de antemano: solo se emiten al validar una entrega.
+- Una bodega no puede validarse a sí misma ni pasar de 500 kg por día (UTC).
+- El depósito vuelve a la bodega cuando se retira, 7 días después de su última validación, salvo que esté suspendida.
 
-| Material | Tokens/kg | Descripción |
-|----------|-----------|-------------|
-| 🥤 Plástico PET | 10 | Botellas y envases plásticos |
-| 📰 Papel y Cartón | 5 | Periódicos, revistas, cajas |
-| 🍾 Vidrio | 8 | Botellas y frascos de vidrio |
-| 🥫 Aluminio | 15 | Latas y envases de aluminio |
+**Todavía depende de la confianza:**
 
-## 🎁 Recompensas Disponibles
+- El contrato cree el peso que declara la bodega. El límite diario y la suspensión reducen el abuso, no lo impiden.
+- Una sola cuenta administradora maneja los premios y puede suspender bodegas. Una bodega suspendida no valida ni retira su depósito.
+- La entrega física del premio ocurre fuera de la cadena.
 
-1. **Descuento 10%** - 100 ECO tokens
-2. **Bolsa Reutilizable** - 200 ECO tokens
-3. **Cupón $5** - 500 ECO tokens
-4. **Kit Ecológico** - 1000 ECO tokens
-5. **Eco Kit Premium** - 1500 ECO tokens
+**Privacidad:** las entregas son públicas y quedan asociadas a la dirección de cada wallet.
 
-## 🚀 Deployment
-
-### Smart Contract
-```bash
-cd contracts
-npx hardhat ignition deploy ./ignition/modules/EcoRewards.ts --network passetHubTestnet
-```
-
-### Frontend en Vercel
-```bash
-# Opción 1: Deploy automático desde GitHub
-# Conectar repositorio a Vercel
-
-# Opción 2: Deploy manual
-cd frontend
-npm run build
-npx vercel --prod
-```
-
-## 📁 Estructura del Proyecto
+## Para desarrolladores
 
 ```
-EcoRewards/
-├── contracts/                 # Smart contracts
-│   ├── contracts/
-│   │   └── EcoRewards.sol     # Contrato principal
-│   ├── test/                  # Tests unitarios
-│   ├── scripts/               # Scripts de deployment
-│   └── frontend-exports/      # Archivos para frontend
-├── frontend/                  # Aplicación React
-│   ├── src/
-│   │   ├── App.jsx           # Componente principal
-│   │   └── utils/
-│   │       └── polkadot.js   # Conexión blockchain
-│   └── public/               # Assets estáticos
-├── DEMO_GUIDE.md             # Guía de demo
-└── README.md                 # Este archivo
+contracts/   Contrato, pruebas y despliegue (Solidity, Hardhat 3, viem)
+frontend/    Web en español e inglés (React 19, Vite 8, Tailwind 4, wagmi 3)
 ```
 
-## 🧪 Testing
+- [Contrato](contracts/README.md): funciones, eventos, red local y despliegue.
+- [Web](frontend/README.md): estructura, idiomas, imágenes y publicación.
 
-```bash
-# Tests de contratos
-cd contracts
-npx hardhat test
+¿Encontraste un error o tienes una idea? Abre un [issue](https://github.com/Gabrululu/EcoRewards/issues). Si envías un pull request, ejecuta antes, uno tras otro, `pnpm test`, `pnpm typecheck` y `pnpm build`.
 
-# Tests de frontend
-cd frontend
-npm run test
-```
+## Licencia
 
-## 📈 Estado Actual
-
-- ✅ Contrato desplegado y funcional
-- ✅ Frontend con transacciones reales
-- ✅ Sistema de recompensas operativo
-- ✅ Interfaz responsive y moderna
-- ✅ Documentación completa
-
-## 🤝 Contribuciones
-
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
-## 📝 Licencia
-
-Distribuido bajo la Licencia MIT. Ver `LICENSE` para más información.
-
-## 👥 Equipo
-
-- **Desarrollo**: EcoRewards Team
-- **Blockchain**: Polkadot Hub TestNet
-- **Frontend**: React + Tailwind CSS
-
-## 📞 Contacto
-
-- **Proyecto**: [EcoRewards](https://github.com/tu-usuario/EcoRewards)
-- **Demo**: [https://ecorewards.vercel.app](https://ecorewards.vercel.app)
-- **Issues**: [GitHub Issues](https://github.com/tu-usuario/EcoRewards/issues)
-
-## 🙏 Agradecimientos
-
-- Polkadot Hub TestNet por la infraestructura blockchain
-- MetaMask por la integración de wallet
-- Vercel por el hosting del frontend
-- Comunidad de desarrolladores blockchain
-
----
-
-**¡Hagamos de Lima una ciudad más sostenible! 🌱♻️**
+MIT. Ver [LICENSE](LICENSE).

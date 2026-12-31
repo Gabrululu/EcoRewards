@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8" />
+<!-- Plantilla de la imagen para compartir (1200x630). Con ?en sale en inglés. Ver frontend/README.md -->
+<body style="margin:0;width:1200px;height:630px;overflow:hidden;position:relative">
+  <div style="position:absolute;inset:0 0 0 auto;width:540px" id="scene"></div>
+  <div style="position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:16px;font-size:38px;font-weight:800;letter-spacing:-0.05em">
+    <img src="/logo.png" width="64" height="64" alt="" /><span>eco<span style="color:#c6fa2f">rewards</span></span>
+  </div>
+  <div class="giant" id="title" style="position:absolute;left:60px;bottom:60px;font-size:92px;white-space:pre"></div>
+  <script type="module">
+    import '@fontsource-variable/archivo/wdth.css'
+    import '/src/index.css'
+    import { mountVoxels } from '/src/components/voxels.ts'
+    const [text, end] = location.search === '?en' ? ['Bottles\nCans\nBoxes', 'It adds up.'] : ['Botellas\nLatas\nCartón', 'Todo suma.']
+    title.innerHTML = `${text}\n<span style="color:#c6fa2f">${end}</span>`
+    mountVoxels(scene, true)
+  </script>
+</body>

@@ -1,95 +1,54 @@
-# react-solidity-hardhat template
+# Contrato
 
-This template sets up a combination of Solidity smart contracts and a React front-end app that interacts with these
-smart contracts.  
-This template includes:
+[`EcoRewards.sol`](contracts/EcoRewards.sol) reúne el token ECO (ERC-20, 18 decimales), las bodegas, las entregas y los premios. La dirección y los datos de la red están en el [README principal](../README.md#contrato-y-red).
 
-- [OpenZeppelin](https://docs.openzeppelin.com/contracts/5.x/) smart contract library.
-- [hardhat](https://hardhat.org/) smart contract development tooling.
-- [wagmi](https://wagmi.sh/) for smart contract interaction.
-- [Tailwind CSS](https://tailwindcss.com) + [Tailwind UI](https://tailwindui.com/).
-- [Vite](https://vite.dev/) for dev tooling.
+Polkadot Hub ejecuta bytecode EVM con REVM: se compila con `solc` normal, sin `resolc` ni `@parity/hardhat-polkadot`.
 
-The project is configured to deploy on "[Passet Hub](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fpasset-hub-paseo.ibp.network#/accounts)" network
+## Funciones
 
-## Setting up environment
+| Quién | Función | Qué hace |
+|---|---|---|
+| Cualquiera | `registerBodega(name)` | Registra la bodega con un depósito de al menos `minStake` |
+| Bodega | `validateRecycling(user, material, grams)` | Guarda la entrega y emite ECO a `user` |
+| Bodega | `exitBodega()` | Da de baja la bodega y devuelve su depósito |
+| Persona | `redeemReward(rewardId, quantity, maxCost)` | Quema ECO y descuenta stock. `maxCost` protege de un cambio de precio |
+| Owner | `addReward`, `updateReward` | Administra el catálogo |
+| Owner | `setBodegaSuspended(bodega, suspended)` | Suspende o rehabilita una bodega |
 
-First, set up Metamask wallet for Passet Hub network:
+- `material`: `0` PET, `1` papel y cartón, `2` vidrio, `3` aluminio.
+- El peso va en gramos: 1.5 kg es `1500`.
+- Consultas: `getStats`, `getRewards`, `getBodega`, `getBodegas`, `getUserRecords`, `userRecordCount`, `quote` y `ratePerKg`. `getBodegas` y `getUserRecords` se piden por páginas (`offset`, `limit`).
+- Eventos: `BodegaRegistered`, `BodegaExited`, `BodegaSuspensionChanged`, `RecyclingValidated`, `RewardSet` y `RewardRedeemed`.
+- Multicall3 no está en la testnet: haz las lecturas por separado.
 
-1. Add Passet Hub network to Metamask using [Chainlist](https://chainlist.org/?search=passet) - click "Add to Metamask" button
-2. Get PAS tokens from the [Polkadot Faucet](https://faucet.polkadot.io/?parachain=1111)
-3. View transactions on the [Block Explorer](http://blockscout-passet-hub.parity-testnet.parity.io/)
-4. More info: [Polkadot wallet setup docs](https://docs.polkadot.com/develop/smart-contracts/wallets/)
+El ABI está en [`abi.ts`](../frontend/src/contract/abi.ts).
 
-In `contracts` directory, set up your environment variables:
+## Pruebas
 
-1. Copy the example environment file:
-```
-cp .env.example .env
-```
+Desde la raíz del repositorio:
 
-2. Edit `.env` and add your private key:
-```
-PRIVATE_KEY=INSERT_YOUR_PRIVATE_KEY_HERE
+```bash
+pnpm --filter ecorewards-contracts test
 ```
 
-[How to export private key from Metamask wallet](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/)
+Usan la red simulada de Hardhat, no Polkadot. Antes de cambiar algo que dependa del gas o del tiempo, pruébalo también en la testnet.
 
-## 1. Writing smart contracts
+## Red local
 
-Contracts are written in `contracts/contracts`. Each smart contract has a Hardhat Ignition module counterpart in `contracts/igniton/modules`. More on that in [Hardhat Ignition docs](https://hardhat.org/ignition/docs/getting-started#overview).
+Desde la raíz, en tres terminales:
 
-1. Edit smart contracts in `contracts/contracts`
-2. Edit ignition module in `contracts/igniton/modules`
-3. Run `npx hardhat compile` to compile smart contracts
-4. Run `npx hardhat ignition deploy ./ignition/modules/<ModuleName>.ts --network passetHubTestnet` to deploy them
-
-### Note on committing `ignition/deployments`
-
-This is a directory that contains build and deployment artifacts from `hardhat`.
-They aren't ignored, becuase they are used for types generation for frontend: if there's a smart contract already deployed, you may want to keep it in git, so a fresh clone would give you a working frontend.
-
-However, several issues with hardhat are resolved by removing `ignition/deployments` directory, to start fresh deployment. These issues include:
-
-```
-An unexpected error occurred:
-
-Error: Could not parse row {...
+```bash
+pnpm chain
+pnpm deploy:local
+pnpm --filter ecorewards-frontend dev:local
 ```
 
-```
-[ MyTokenModule ] reconciliation failed ⛔
+## Desplegar en testnet
 
-The module contains changes to executed futures:
-...
-```
+1. Copia `.env.example` a `.env` y pon la clave de una cuenta que uses **solo para pruebas**. Nunca subas ese archivo.
+2. Pide PAS para esa cuenta en el [faucet](https://faucet.polkadot.io/).
+3. Desde la raíz, ejecuta `pnpm deploy:testnet`. Despliega el contrato, carga el catálogo inicial de premios y escribe el ABI y la dirección en `frontend/src/contract/`. La cuenta que despliega queda como owner.
+4. Opcional: `pnpm --filter ecorewards-contracts verify:testnet` publica el código en Blockscout.
+5. Sube los cambios de `frontend/src/contract/` e `ignition/deployments/chain-420420417/`, y publica la web.
 
-In such cases, do `rm -rf ignition/deployments`, deploy the new contract, and commit the artifacts anew :)
-
-## 2. Interacting with smart contracts from frontend app
-
-1. Generate types from deployed smart contracts by running `npm run generate` in `frontend` directory
-2. Run `npm run dev` to start `vite` environment
-3. You can import contract ABI and deployed addresses from `src/generated.ts`:
-
-```ts
-import {
-  myTokenModuleMyTokenAddress,
-  myTokenModuleMyTokenAbi,
-} from "./generated";
-
-const contractAddress = myTokenModuleMyTokenAddress[420420422];
-// ...
-writeContract({
-  address: contractAddress,
-  abi: myTokenModuleMyTokenAbi,
-  functionName: "mint",
-  args: [address, BigInt(amount) * 10n ** BigInt(params.decimals)],
-});
-```
-
-More info at:
-
-- [docs on smart contracts on Polkadot](https://docs.polkadot.com/develop/smart-contracts/)
-- [hardhat docs](https://hardhat.org/docs)
-- [wagmi docs](https://wagmi.sh/react/getting-started)
+Ignition recuerda el despliegue guardado en `ignition/deployments/`: si el contrato no cambió, repetir el comando no crea otro.

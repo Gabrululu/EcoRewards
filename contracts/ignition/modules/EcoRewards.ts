@@ -1,12 +1,9 @@
 import { buildModule } from "@nomicfoundation/hardhat-ignition/modules";
+import { parseEther } from "viem";
 
-const EcoRewardsModule = buildModule("EcoRewardsModule", (m) => {
-  // Constructor parameter: minStake = 100000000000 (0.1 DOT equivalent in PAS)
-  const minStake = m.getParameter("minStake", 100000000000);
-  
-  const ecoRewards = m.contract("EcoRewards", [minStake]);
-
+export default buildModule("EcoRewardsModule", (m) => {
+  // El RPC Ethereum de Polkadot Hub expone PAS con 18 decimales.
+  const minStake = m.getParameter("minStake", parseEther("0.1"));
+  const ecoRewards = m.contract("EcoRewards", [m.getAccount(0), minStake]);
   return { ecoRewards };
 });
-
-export default EcoRewardsModule;
