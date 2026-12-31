@@ -4,6 +4,8 @@
 
 # EcoRewards
 
+**[Open the demo](https://eco-rewards-demo.vercel.app/en/)**
+
 EcoRewards rewards people who recycle. You take bottles, cans, cardboard or glass to a bodega (a neighborhood shop) in your city, the bodega weighs it, and you get ECO tokens in your wallet. Then you trade them for rewards.
 
 Every drop-off is recorded in a contract on Polkadot Hub, so anyone can check how much was recycled, who validated it and how many ECO were issued.
@@ -30,7 +32,13 @@ Example catalog: 10% off at a bodega (100 ECO), reusable bag (200), shopping vou
 
 ## Try it
 
-There is no public version of the site yet, but you can run it on your computer connected to the test network. You need [Node](https://nodejs.org/) 22.13 or later and [pnpm](https://pnpm.io/installation) 10.
+Open <https://eco-rewards-demo.vercel.app/en/>. You can see rates, rewards and totals without a wallet. To register a bodega, validate or redeem, you need an Ethereum-compatible wallet such as MetaMask and free PAS from the [faucet](https://faucet.polkadot.io/).
+
+The [demo guide](DEMO_GUIDE.md) (in Spanish) walks through the whole flow.
+
+### On your computer
+
+You need [Node](https://nodejs.org/) 22.13 or later and [pnpm](https://pnpm.io/installation) 10.
 
 ```bash
 git clone https://github.com/Gabrululu/EcoRewards.git
@@ -39,9 +47,7 @@ pnpm install
 pnpm dev
 ```
 
-Open <http://localhost:5174/en/> for English or <http://localhost:5174> for Spanish. You can see rates, rewards and totals without a wallet. To register a bodega, validate or redeem, you need an Ethereum-compatible wallet such as MetaMask and free PAS from the [faucet](https://faucet.polkadot.io/).
-
-The [demo guide](DEMO_GUIDE.md) (in Spanish) walks through the whole flow.
+Open <http://localhost:5174/en/> for English or <http://localhost:5174> for Spanish. It also uses the test network contract.
 
 ## Contract and network
 

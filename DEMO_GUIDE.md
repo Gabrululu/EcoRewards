@@ -4,7 +4,7 @@ Recorre el flujo completo: una bodega valida 10 kg de aluminio y la persona canj
 
 ## Antes de empezar
 
-- Ejecuta la web como indica el [README](README.md#pruébalo).
+- Abre <https://eco-rewards-demo.vercel.app>.
 - Prepara dos cuentas en tu wallet: una será la **bodega** y la otra la **persona** que recicla. Una bodega no puede validarse a sí misma.
 - Pide PAS en el [faucet](https://faucet.polkadot.io/) para las dos, con Polkadot Hub TestNet como red. La bodega necesita 0.1 PAS para el depósito y algo más para comisiones; la persona, solo para la comisión del canje.
 

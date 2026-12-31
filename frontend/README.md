@@ -26,4 +26,4 @@ Español en `/` e inglés en `/en/`. Los textos se escriben con `t(es, en)` (`sr
 - El directorio raíz del proyecto debe ser `frontend`, con acceso a archivos fuera de esa carpeta: el lockfile está en la raíz del repositorio.
 - `vercel.json` ya define la compilación y las rutas de los dos idiomas.
 - `VITE_RPC_URL` es opcional y permite usar otro RPC. Es pública: no pongas ahí una clave privada.
-- El dominio `https://ecorewards.vercel.app` está escrito en `index.html`, `en/index.html`, `public/robots.txt` y `public/sitemap.xml`. Si publicas en otro, cámbialo ahí o la imagen para compartir no aparecerá.
+- El dominio `https://eco-rewards-demo.vercel.app` está escrito en `index.html`, `en/index.html`, `public/robots.txt` y `public/sitemap.xml`. Si publicas en otro, cámbialo ahí o la imagen para compartir no aparecerá.

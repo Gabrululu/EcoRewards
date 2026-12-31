@@ -4,6 +4,8 @@
 
 # EcoRewards
 
+**[Abrir la demo](https://eco-rewards-demo.vercel.app)**
+
 EcoRewards premia a quien recicla. Llevas botellas, latas, cartón o vidrio a una bodega de tu ciudad, la bodega lo pesa y recibes tokens ECO en tu wallet. Luego los cambias por premios.
 
 Cada entrega queda registrada en un contrato en Polkadot Hub, así que cualquiera puede revisar cuánto se recicló, quién lo validó y cuántos ECO se emitieron.
@@ -30,7 +32,13 @@ Catálogo de ejemplo: 10 % de descuento en bodega (100 ECO), bolsa reutilizable 
 
 ## Pruébalo
 
-Todavía no hay una versión pública de la web, pero puedes ejecutarla en tu computadora conectada a la red de pruebas. Necesitas [Node](https://nodejs.org/) 22.13 o superior y [pnpm](https://pnpm.io/installation) 10.
+Abre <https://eco-rewards-demo.vercel.app>. Puedes ver tarifas, premios y totales sin wallet. Para registrar una bodega, validar o canjear necesitas una wallet compatible con Ethereum, como MetaMask, y PAS gratis del [faucet](https://faucet.polkadot.io/).
+
+La [guía de demo](DEMO_GUIDE.md) recorre todo el flujo paso a paso.
+
+### En tu computadora
+
+Necesitas [Node](https://nodejs.org/) 22.13 o superior y [pnpm](https://pnpm.io/installation) 10.
 
 ```bash
 git clone https://github.com/Gabrululu/EcoRewards.git
@@ -39,9 +47,7 @@ pnpm install
 pnpm dev
 ```
 
-Abre <http://localhost:5174> en español o <http://localhost:5174/en/> en inglés. Puedes ver tarifas, premios y totales sin wallet. Para registrar una bodega, validar o canjear necesitas una wallet compatible con Ethereum, como MetaMask, y PAS gratis del [faucet](https://faucet.polkadot.io/).
-
-La [guía de demo](DEMO_GUIDE.md) recorre todo el flujo paso a paso.
+Abre <http://localhost:5174> en español o <http://localhost:5174/en/> en inglés. También usa el contrato de la red de pruebas.
 
 ## Contrato y red
 

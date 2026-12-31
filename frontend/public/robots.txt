@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ecorewards.vercel.app/sitemap.xml
+Sitemap: https://eco-rewards-demo.vercel.app/sitemap.xml
